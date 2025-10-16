@@ -14,7 +14,6 @@ interface CartItem {
   id: string;
   name: string;
   price: number;
-  size: string;
   quantity: number;
 }
 
@@ -69,7 +68,6 @@ const Checkout = () => {
         order_id: orderData.id,
         menu_item_id: item.id,
         quantity: item.quantity,
-        size: item.size,
         price_at_order: item.price,
       }));
 
@@ -121,11 +119,11 @@ const Checkout = () => {
               <div className="space-y-2">
                 {cart.map((item) => (
                   <div
-                    key={`${item.id}-${item.size}`}
+                    key={item.id}
                     className="flex justify-between text-sm"
                   >
                     <span>
-                      {item.name} ({item.size}) x {item.quantity}
+                      {item.name} x {item.quantity}
                     </span>
                     <span>₹{(item.price * item.quantity).toFixed(2)}</span>
                   </div>
@@ -159,10 +157,6 @@ const Checkout = () => {
                 <div className="flex items-center space-x-2">
                   <RadioGroupItem value="upi" id="upi" />
                   <Label htmlFor="upi">UPI</Label>
-                </div>
-                <div className="flex items-center space-x-2">
-                  <RadioGroupItem value="card" id="card" />
-                  <Label htmlFor="card">Card</Label>
                 </div>
               </RadioGroup>
             </Card>

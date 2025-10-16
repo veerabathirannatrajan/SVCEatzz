@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
-import { ShoppingCart, User, LogOut, History } from "lucide-react";
+import { ShoppingCart, User, LogOut, History, Coffee, Pizza, Utensils } from "lucide-react";
 import { toast } from "sonner";
 import MenuCarousel from "@/components/MenuCarousel";
 import {
@@ -25,7 +25,6 @@ interface MenuItem {
 }
 
 interface CartItem extends MenuItem {
-  size: string;
   quantity: number;
 }
 
@@ -85,24 +84,24 @@ const CustomerDashboard = () => {
     (item) => item.category === selectedCategory
   );
 
-  const handleAddToCart = (item: MenuItem, size: string) => {
+  const handleAddToCart = (item: MenuItem) => {
     setCart((prev) => {
       const existingItem = prev.find(
-        (cartItem) => cartItem.id === item.id && cartItem.size === size
+        (cartItem) => cartItem.id === item.id
       );
 
       if (existingItem) {
         return prev.map((cartItem) =>
-          cartItem.id === item.id && cartItem.size === size
+          cartItem.id === item.id
             ? { ...cartItem, quantity: cartItem.quantity + 1 }
             : cartItem
         );
       }
 
-      return [...prev, { ...item, size, quantity: 1 }];
+      return [...prev, { ...item, quantity: 1 }];
     });
 
-    toast.success(`${item.name} (${size}) added to cart`);
+    toast.success(`${item.name} added to cart`);
   };
 
   const handleSignOut = async () => {
@@ -116,9 +115,19 @@ const CustomerDashboard = () => {
     <div className="min-h-screen bg-background">
       <header className="border-b border-border bg-card sticky top-0 z-50">
         <div className="container mx-auto px-4 py-4 flex items-center justify-between">
-          <h1 className="text-3xl font-bold bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
-            SVCE Eatzz
-          </h1>
+          <div className="flex items-center space-x-3">
+            {/* Logo */}
+            <div className="bg-gradient-to-r from-orange-600 to-orange-800 rounded-full p-2 shadow-lg">
+              <div className="flex items-center space-x-1">
+                <Coffee className="h-4 w-4 text-white" />
+                <Pizza className="h-4 w-4 text-white" />
+                <Utensils className="h-4 w-4 text-white" />
+              </div>
+            </div>
+            <h1 className="text-3xl font-bold bg-gradient-to-r from-orange-600 to-orange-800 bg-clip-text text-transparent">
+              SVCE Eatzz
+            </h1>
+          </div>
 
           <div className="flex items-center gap-4">
             <Button

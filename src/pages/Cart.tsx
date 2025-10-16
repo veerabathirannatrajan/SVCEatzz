@@ -10,7 +10,6 @@ interface CartItem {
   name: string;
   price: number;
   image_url: string;
-  size: string;
   quantity: number;
 }
 
@@ -30,9 +29,9 @@ const Cart = () => {
     localStorage.setItem("cart", JSON.stringify(newCart));
   };
 
-  const updateQuantity = (id: string, size: string, delta: number) => {
+  const updateQuantity = (id: string, delta: number) => {
     const newCart = cart.map((item) => {
-      if (item.id === id && item.size === size) {
+      if (item.id === id) {
         const newQuantity = Math.max(0, item.quantity + delta);
         return { ...item, quantity: newQuantity };
       }
@@ -42,10 +41,8 @@ const Cart = () => {
     updateCart(newCart);
   };
 
-  const removeItem = (id: string, size: string) => {
-    const newCart = cart.filter(
-      (item) => !(item.id === id && item.size === size)
-    );
+  const removeItem = (id: string) => {
+    const newCart = cart.filter((item) => item.id !== id);
     updateCart(newCart);
     toast.success("Item removed from cart");
   };
@@ -88,7 +85,7 @@ const Cart = () => {
           <div className="space-y-6">
             <div className="space-y-4">
               {cart.map((item) => (
-                <Card key={`${item.id}-${item.size}`} className="p-4">
+                <Card key={item.id} className="p-4">
                   <div className="flex gap-4">
                     <img
                       src={item.image_url}
@@ -98,9 +95,6 @@ const Cart = () => {
 
                     <div className="flex-1">
                       <h3 className="font-semibold">{item.name}</h3>
-                      <p className="text-sm text-muted-foreground capitalize">
-                        Size: {item.size}
-                      </p>
                       <p className="text-primary font-bold mt-2">
                         ₹{item.price.toFixed(2)}
                       </p>
@@ -110,7 +104,7 @@ const Cart = () => {
                       <Button
                         variant="ghost"
                         size="icon"
-                        onClick={() => removeItem(item.id, item.size)}
+                        onClick={() => removeItem(item.id)}
                       >
                         <Trash2 className="h-4 w-4" />
                       </Button>
@@ -119,7 +113,7 @@ const Cart = () => {
                         <Button
                           variant="outline"
                           size="icon"
-                          onClick={() => updateQuantity(item.id, item.size, -1)}
+                          onClick={() => updateQuantity(item.id, -1)}
                         >
                           <Minus className="h-4 w-4" />
                         </Button>
@@ -127,7 +121,7 @@ const Cart = () => {
                         <Button
                           variant="outline"
                           size="icon"
-                          onClick={() => updateQuantity(item.id, item.size, 1)}
+                          onClick={() => updateQuantity(item.id, 1)}
                         >
                           <Plus className="h-4 w-4" />
                         </Button>

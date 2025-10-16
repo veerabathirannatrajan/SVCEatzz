@@ -14,7 +14,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { LogOut, Upload, Trash2, ClipboardList } from "lucide-react";
+import { LogOut, Upload, Trash2, ClipboardList, Coffee, Pizza, Utensils } from "lucide-react";
 import { toast } from "sonner";
 
 interface MenuItem {
@@ -214,7 +214,17 @@ const WorkerDashboard = () => {
     <div className="min-h-screen bg-background">
       <header className="border-b border-border bg-card">
         <div className="container mx-auto px-4 py-4 flex items-center justify-between">
-          <h1 className="text-2xl font-bold">Worker Dashboard</h1>
+          <div className="flex items-center space-x-3">
+            {/* Logo */}
+            <div className="bg-gradient-to-r from-orange-600 to-orange-800 rounded-full p-2 shadow-lg">
+              <div className="flex items-center space-x-1">
+                <Coffee className="h-4 w-4 text-white" />
+                <Pizza className="h-4 w-4 text-white" />
+                <Utensils className="h-4 w-4 text-white" />
+              </div>
+            </div>
+            <h1 className="text-2xl font-bold bg-gradient-to-r from-orange-600 to-orange-800 bg-clip-text text-transparent">Worker Dashboard</h1>
+          </div>
           <div className="flex gap-2">
             <Button
               variant="outline"

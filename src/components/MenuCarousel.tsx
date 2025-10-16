@@ -16,12 +16,11 @@ interface MenuItem {
 
 interface MenuCarouselProps {
   items: MenuItem[];
-  onAddToCart: (item: MenuItem, size: string) => void;
+  onAddToCart: (item: MenuItem) => void;
 }
 
 const MenuCarousel = ({ items, onAddToCart }: MenuCarouselProps) => {
   const [currentIndex, setCurrentIndex] = useState(0);
-  const [selectedSizes, setSelectedSizes] = useState<Record<string, string>>({});
 
   const itemsPerView = 3;
   const maxIndex = Math.max(0, items.length - itemsPerView);
@@ -34,13 +33,8 @@ const MenuCarousel = ({ items, onAddToCart }: MenuCarouselProps) => {
     setCurrentIndex((prev) => Math.max(prev - 1, 0));
   };
 
-  const handleSizeSelect = (itemId: string, size: string) => {
-    setSelectedSizes((prev) => ({ ...prev, [itemId]: size }));
-  };
-
   const handleOrderNow = (item: MenuItem) => {
-    const size = selectedSizes[item.id] || "medium";
-    onAddToCart(item, size);
+    onAddToCart(item);
   };
 
   if (items.length === 0) {
@@ -114,20 +108,6 @@ const MenuCarousel = ({ items, onAddToCart }: MenuCarouselProps) => {
                         ₹{item.original_price.toFixed(2)}
                       </span>
                     )}
-                  </div>
-
-                  <div className="flex gap-2">
-                    {["small", "medium", "big"].map((size) => (
-                      <Button
-                        key={size}
-                        variant={selectedSizes[item.id] === size ? "default" : "outline"}
-                        size="sm"
-                        onClick={() => handleSizeSelect(item.id, size)}
-                        className="flex-1 capitalize"
-                      >
-                        {size}
-                      </Button>
-                    ))}
                   </div>
 
                   <Button

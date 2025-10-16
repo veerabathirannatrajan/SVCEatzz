@@ -16,7 +16,6 @@ interface Order {
   created_at: string;
   order_items: {
     quantity: number;
-    size: string;
     price_at_order: number;
     menu_items: {
       name: string;
@@ -153,7 +152,7 @@ const OrderHistory = () => {
                       <div className="flex-1">
                         <p className="font-medium">{item.menu_items.name}</p>
                         <p className="text-sm text-muted-foreground">
-                          {item.size} x {item.quantity}
+                          x {item.quantity}
                         </p>
                       </div>
                       <p className="font-semibold">

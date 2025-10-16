@@ -28,7 +28,6 @@ interface Order {
   };
   order_items: {
     quantity: number;
-    size: string;
     price_at_order: number;
     menu_items: {
       name: string;
@@ -203,7 +202,7 @@ const WorkerOrders = () => {
                           </span>
                           <span className="text-muted-foreground">
                             {" "}
-                            ({item.size}) x {item.quantity}
+                            x {item.quantity}
                           </span>
                         </div>
                       ))}
